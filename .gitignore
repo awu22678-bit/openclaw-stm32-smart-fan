@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.env
+*.uvguix.*
+*.uvoptx
+*.o
+*.axf
+*.hex
+*.map
+firmware/Output/
