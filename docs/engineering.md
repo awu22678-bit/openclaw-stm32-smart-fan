@@ -2,6 +2,17 @@
 
 武安达独立完成的嵌入式课程项目。微信里说“调到中档”，OpenClaw 要选对 Personal Skill，脚本要发对字节，STM32 还得处于能接收远程指令的模式。我把这几段接通以后，用真机检查风扇动作和状态回传。[真机演示](../media/demo.mp4) · [课程 PPT](../media/project-slides.pptx)
 
+## 文档范围
+
+本文用一条微信调速指令说明各层接口、输出和排查方法。想先看功能可从[项目描述与真机演示](../README.md#项目描述)开始。
+
+| 环节 | 验收依据 |
+| --- | --- |
+| Agent | 选中风扇 Skill，工具参数属于规定枚举 |
+| 网关 | 成功打开端口并写入约定的指令 |
+| 固件 | 实际档位、OLED 或转速发生预期变化 |
+| 对话 | 可读到的遥测能展示，缺少关联反馈时保留“未确认” |
+
 ## 最容易接错的是自动挡和关机
 
 我把“自动温控”在 [Personal Skill](../skills/fan-control/SKILL.md) 里定义为动作 `4`。[Python 脚本](../skills/fan-control/scripts/fan_control.py) 通过 argparse 把参数限制在五种动作内，再经 COM 串口发送 ASCII 字符。板端已有自己的状态编号，外部的 `'4'` 要转换成内部的 `fan_mode = 0`，外部的 `'0'` 则要转换成 `fan_mode = 4`。这两处如果直接把字符转为数字，自动与关机会互换。[板端命令处理](../firmware/User/main.c#L245-L266)
